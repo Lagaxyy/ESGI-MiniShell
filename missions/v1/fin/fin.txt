@@ -1,0 +1,2 @@
+Félicitaions ! Tu as finis la première version du minshell de l'ESGI, entre "submit" pour relancer l'aventure
+

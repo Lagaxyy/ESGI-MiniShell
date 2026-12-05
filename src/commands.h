@@ -1,8 +1,9 @@
 #ifndef COMMANDS_H
 #define COMMANDS_H
 
-#include "lexer/lexer.h"
-#include "tree/tree.h"
+#define FILE_BASE_TREE "tests/shell.tree"
+
+typedef struct branch branch;
 
 typedef struct Shell {
   branch *root;
@@ -29,5 +30,7 @@ int minishell_ls(Shell *shell, int argc, char **argv);
 int minishell_cd(Shell *shell, int argc, char **argv);
 int minishell_touch(Shell *shell, int argc, char **argv);
 int minishell_rm(Shell *shell, int argc, char **argv);
+int minishell_submit(Shell *shell, int argc, char **argv);
+int minishell_mission(Shell *shell, int argc, char **argv);
 
 #endif /* COMMANDS_H */

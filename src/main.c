@@ -3,7 +3,35 @@
 #include <string.h>
 
 #include "commands.h"
+#include "lexer/lexer.h"
+#include "tree/tree.h"
 
+/**
+ * Affiche la liste chaînée. Pour débugger.
+ *
+ * @param node la liste chaînée
+ */
+void Node_print(Node *node) {
+  Node *n;
+  int i = 0;
+
+  for (n = node; n; n = n->next) {
+    if (i)
+      printf(" -> ");
+    printf("(%s)", n->data);
+    i++;
+  }
+  putchar('\n');
+}
+
+/**
+ * Quitte la simulation du shell avec ces mots-clés: "bye", "quit", "exit"
+ *
+ * @param node la ligne de commande
+ * @param exit_code pointe vers la valeur de sortie du programme
+ *
+ * @return 1 si la fonction s'est bien déroulée, 0 sinon
+ */
 int quit_shell(Node *node, int *exit_code) {
   size_t i = 0;
   static const char *keywords[] = {"bye", "quit", "exit", NULL};
@@ -28,54 +56,39 @@ int quit_shell(Node *node, int *exit_code) {
 }
 
 int main(int argc, char *argv[]) {
-  int i, exit_code, return_code, is_debug;
+  int exit_code, return_code, is_debug;
   char *command;
   const Command *c;
-  Node *tokens, *token, *n;
+  Node *tokens, *n;
   Shell *shell;
-  branch *n1, *n2, *n3, *n4, *n5;
+  branch *root;
 
   exit_code = 0;
   is_debug = argc >= 2 && !strcmp(argv[1], "--debug");
 
   /* TEST: Construction d'un arbre */
+  if ((root = branch_load(FILE_BASE_TREE)) == NULL) {
+    fprintf(stderr, "minishell: erreur chargement arborescence depuis \"%s\"\n",
+            FILE_BASE_TREE);
+    return 1;
+  }
   if ((shell = (Shell *)malloc(sizeof(Shell))) == NULL) {
+    fprintf(stderr, "minishell: erreur allocation shell\n");
     return 1;
   }
-  if ((n1 = branch_create("/", Folder)) == NULL) {
-    return 1;
+  shell->root = root;
+  shell->cwd = root;
+  if (is_debug) {
+    printf("Arborescence chargée depuis \"%s\":\n", FILE_BASE_TREE);
+    branch_print(shell->root, 0);
+    printf("\n");
   }
-  if ((n2 = branch_create("n2", Folder)) == NULL) {
-    return 1;
-  }
-  if ((n3 = branch_create("n3", File)) == NULL) {
-    return 1;
-  }
-  if ((n4 = branch_create("n4", File)) == NULL) {
-    return 1;
-  }
-  if ((n5 = branch_create("n5", Folder)) == NULL) {
-    return 1;
-  }
-  branch_add_child(n1, n2);
-  branch_add_child(n2, n3);
-  branch_add_child(n2, n4);
-  branch_add_child(n2, n5);
-  shell->root = n1;
-  shell->cwd = n1;
-  shell->debug_mode = is_debug;
 
+  /* NOTE: Simulation du shell */
   while (1) {
     printf("minish $");
     tokens = lexer(NULL, NULL);
     command = tokens->data;
-
-    /*     if (user_arg && user_arg[0]) {
-          printf("arg : [%s]\n", (char *)user_arg);
-        }
-        else {
-          printf("no argument\n");
-        } */
 
     if (quit_shell(tokens, &exit_code)) {
       lexer_free(&tokens);
@@ -102,25 +115,18 @@ int main(int argc, char *argv[]) {
       args[arg_count] = NULL;
     }
 
-    /*     printf("%d\n", arg_number);
-     */
     return_code = c ? c->f(shell, arg_count, args) : 127;
 
     if (return_code == 127) {
       printf("command not found: %s\n\n", command);
     }
 
-    /* NOTE: --debug en 1er argument du minishell */
+    /* INFO: --debug en 1er argument du minishell (ou via make debug), affiche
+     * des informations supplémentaires */
     if (is_debug) {
-      i = 0;
       printf(">> tokens: ");
-      for (token = tokens; token; token = token->next) {
-        if (i)
-          printf(" -> ");
-        printf("(%s)", token->data);
-        i++;
-      }
-      printf("\n>> return code: %d\n\n", return_code);
+      Node_print(tokens);
+      printf(">> return code: %d\n\n", return_code);
     }
 
     free(args);

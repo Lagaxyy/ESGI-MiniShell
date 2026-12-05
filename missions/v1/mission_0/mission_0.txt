@@ -1,0 +1,20 @@
+##################
+#                #
+#    Mission 0   #
+#                #
+##################
+
+Votre mission : Finir la mission d'introduction
+
+Nouvel outil : submit
+"submit" permet de valider une mission
+
+ATTENTION submit n'est pas une vraie commande Linux
+
+Utilsation : 
+    => submit
+    => submit <réponse>
+
+Vérification :
+submit
+

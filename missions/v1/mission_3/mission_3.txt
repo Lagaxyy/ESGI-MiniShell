@@ -1,0 +1,29 @@
+##################
+#                #
+#    Mission 3   #
+#                #
+##################
+
+Votre mission : 
+
+Dans la salle B22, à Nation, des copies de langage C en cours de correction traînent sur une table.
+Donne moi le nombre de copies.
+
+Nouvel outil : ls -l
+
+Utilsation : 
+
+ls
+    => ls 
+    => ls <arguments>
+    => ls <arguments> <votre/chemin>
+    Arguments :
+        => -l : Voir plus de détails
+
+cd
+    => cd <nom_du_dossier>
+    => cd </dossier/dossier2/dossier3>
+
+Vérification :
+submit <nombre_de_copies>
+
