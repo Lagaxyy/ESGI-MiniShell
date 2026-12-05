@@ -1,5 +1,0 @@
-FOLDER "root" [
-  FOLDER "ici" [
-    FILE "test"
-  ]
-]

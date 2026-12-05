@@ -24,6 +24,6 @@ int minishell_pwd(Shell *shell, int argc, char **argv) {
   if (shell->debug_mode)
     printf("\n[TRACE] Fin fonction minishell_pwd");
 
-  printf("\n\n");
+  printf("\n");
   return 0;
 }
