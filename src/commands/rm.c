@@ -3,6 +3,9 @@
 #include <string.h>
 
 #include "commands.h"
+#include "tree/tree.h"
+#include "lexer/lexer.h"
+
 
 int minishell_rm(Shell *shell, int argc, char **argv)
 {
