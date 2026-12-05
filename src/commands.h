@@ -29,6 +29,7 @@ int minishell_pwd(Shell *shell, int argc, char **argv);
 int minishell_ls(Shell *shell, int argc, char **argv);
 int minishell_cd(Shell *shell, int argc, char **argv);
 int minishell_touch(Shell *shell, int argc, char **argv);
+int minishell_rm(Shell *shell, int argc, char **argv);
 int minishell_submit(Shell *shell, int argc, char **argv);
 int minishell_mission(Shell *shell, int argc, char **argv);
 
