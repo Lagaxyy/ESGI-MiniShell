@@ -3,6 +3,9 @@
 #include <string.h>
 
 #include "commands.h"
+#include "tree/tree.h"
+#include "lexer/lexer.h"
+
 
 int minishell_rm(Shell *shell, int argc, char **argv)
 {
@@ -71,4 +74,6 @@ int minishell_rm(Shell *shell, int argc, char **argv)
   printf("rm : \"%s\" supprimé\n", target->nom);
   branch_free(target);
   return EXIT_SUCCESS;
+
+  //TODO : Supprimer la branch de la liste chainée
 }
