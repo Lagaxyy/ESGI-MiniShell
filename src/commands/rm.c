@@ -6,7 +6,6 @@
 #include "tree/tree.h"
 #include "lexer/lexer.h"
 
-
 int minishell_rm(Shell *shell, int argc, char **argv)
 {
   if (shell->debug_mode)
@@ -75,5 +74,6 @@ int minishell_rm(Shell *shell, int argc, char **argv)
   branch_free(target);
   return EXIT_SUCCESS;
 
-  //TODO : Supprimer la branch de la liste chainée
+/*   TODO : Supprimer la branch de la liste chainée
+ */
 }
