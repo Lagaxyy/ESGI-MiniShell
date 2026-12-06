@@ -1,0 +1,29 @@
+##################
+#                #
+#    Mission 4   #
+#                #
+##################
+
+Votre mission : Supprimer la copie de Sarah MICHEL dans la salle B22 à Nation.
+
+Nouvel outil : rm
+
+Utilsation : 
+
+rm
+    => rm <nom_du_fichier>
+
+ls
+    => ls 
+    => ls <arguments>
+    => ls <arguments> <votre/chemin>
+    Arguments :
+        => -l : Voir plus de détails
+
+cd
+    => cd <nom_du_dossier>
+    => cd </dossier/dossier2/dossier3>
+
+Vérification :
+submit
+
