@@ -81,11 +81,14 @@ int branch_add_child(branch *parent, branch *child) {
 void branch_print(branch *b, int depth) {
   int i;
   branch *n;
+  char *name;
 
   for (i = 0; i < depth; i++) {
     printf("  ");
   }
-  printf("%s%s\n", b->nom, (b->type == Folder) ? "/" : "");
+
+  name = (i == 0) ? "/" : b->nom;
+  printf("%s%s\n", name, (i > 0 && b->type == Folder) ? "/" : "");
 
   for (n = b->first_child; n != NULL; n = n->next_sibling) {
     branch_print(n, depth + 1);
