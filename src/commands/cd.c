@@ -49,13 +49,13 @@ int minishell_cd(Shell *shell, int argc, char **argv) {
       branch *target = branch_find_child(current_branch, current_word->data);
 
       if (!target) {
-        printf("cd : \"%s\" est introuvable\n", current_word->data);
+        printf("cd : \"%s\" not found\n", current_word->data);
         lexer_free(&first_word);
         return EXIT_FAILURE;
       }
 
       if (target->type != Folder) {
-        printf("cd : \"%s\" n'est pas un dossier\n", current_word->data);
+        printf("cd : \"%s\" is not a directory\n", current_word->data);
         lexer_free(&first_word);
         return EXIT_FAILURE;
       }
