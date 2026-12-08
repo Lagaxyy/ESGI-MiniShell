@@ -76,6 +76,12 @@ int minishell_rm(Shell *shell, int argc, char **argv) {
   to_remove = current_word;
 
   if (!strcmp(current_branch->first_child->nom, to_remove->data)) {
+    if (current_branch->first_child->type == Folder && !recursive) {
+      printf("rm : rm -r est nécessaire pour un dossier\n");
+      lexer_free(&first_word);
+      return EXIT_FAILURE;
+    }
+
     branch *temp;
 
     temp = current_branch->first_child->next_sibling;
