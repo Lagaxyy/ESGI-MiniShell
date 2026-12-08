@@ -4,7 +4,7 @@ FOLDER "/" [
             FILE "Salle - B22"
         ]
         FOLDER "Erard" [
-            FILE "Salle - 12"
+            FOLDER "Salle - 12"
         ]
     ]
 ]
