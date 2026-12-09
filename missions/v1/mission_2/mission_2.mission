@@ -1,4 +1,4 @@
 start none
 expect /ESGI/Erard
-tree none
+tree none default
 next mission_3

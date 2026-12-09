@@ -32,7 +32,7 @@ FOLDER "/" [
             ]
         ]
         FOLDER "Erard" [
-            FILE "Salle - 12"
+            FOLDER "Salle_12"
         ]
     ]
 ]

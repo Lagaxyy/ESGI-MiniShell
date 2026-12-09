@@ -1,2 +1,4 @@
-Félicitaions ! Tu as finis la première version du minshell de l'ESGI, entre "submit" pour relancer l'aventure
+Félicitations ! Tu as fini la première version du MiniShell de l'ESGI.
+
+Entre "submit" pour relancer l'aventure !
 

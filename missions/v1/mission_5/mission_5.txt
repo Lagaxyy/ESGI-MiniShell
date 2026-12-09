@@ -1,0 +1,37 @@
+##################
+#                #
+#    Mission 5   #
+#                #
+##################
+
+Votre mission : L'ESGI manque de salle de classe actuellement, ajoute une salle "Salle_15" à Erard.
+
+Nouvel outil : mkdir
+"mkdir" permet de créer un dossier.
+
+Utilsation : 
+
+mkdir
+    => mkdir <nom_du_dossier>
+
+rm
+    => rm <nom_du_fichier>
+
+ls
+    => ls 
+    => ls <arguments>
+    => ls <arguments> <votre/chemin>
+    Arguments :
+        => -l : Voir plus de détails
+
+cd
+    => cd <nom_du_dossier>
+    => cd </dossier/dossier2/dossier3>
+
+pwd
+    => pwd
+
+
+Vérification :
+submit
+
