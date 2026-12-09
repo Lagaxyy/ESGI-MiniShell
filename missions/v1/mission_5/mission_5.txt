@@ -4,7 +4,7 @@
 #                #
 ##################
 
-Votre mission : L'ESGI manque de salle de classe acutellement, ajoute une salle "Salle - 15" à Erard.
+Votre mission : L'ESGI manque de salle de classe acutellement, ajoute une salle "Salle_15" à Erard.
 
 Nouvel outil : mkdir
 "mkdir" permet de créer un dossier

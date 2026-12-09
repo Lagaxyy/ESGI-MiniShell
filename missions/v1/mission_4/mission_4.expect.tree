@@ -30,8 +30,5 @@ FOLDER "/" [
                 FILE "Copie_LEGRAND_Nina"
             ]
         ]
-        FOLDER "Erard" [
-            FOLDER "Salle - 12"
-        ]
     ]
 ]
