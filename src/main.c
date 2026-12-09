@@ -90,6 +90,13 @@ int main(int argc, char *argv[]) {
     tokens = lexer(NULL, NULL);
     command = tokens->data;
 
+    /*     if (user_arg && user_arg[0]) {
+          printf("arg : [%s]\n", (char *)user_arg);
+        }
+        else {
+          printf("no argument\n");
+        } */
+
     if (quit_shell(tokens, &exit_code)) {
       lexer_free(&tokens);
       break;
