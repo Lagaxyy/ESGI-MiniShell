@@ -5,6 +5,30 @@
 #include "commands.h"
 #include "tree/tree.h"
 
+int branch_strict_compare(branch *br1, branch *br2) {
+  branch *b1, *b2;
+
+  if (!br1 && !br2)
+    return 1;
+  if (!br1 || !br2)
+    return 0;
+
+  if (!branch_compare(br1, br2))
+    return 0;
+
+  b1 = br1->first_child;
+  b2 = br2->first_child;
+  while (b1 && b2) {
+    if (!branch_strict_compare(b1, b2))
+      return 0;
+
+    b1 = b1->next_sibling;
+    b2 = b2->next_sibling;
+  }
+
+  return !b1 && !b2;
+}
+
 /**
  * Effectue un parcours en profondeur de l'arborescence pour comparer les
  * feuilles avec celles de l'arborescence du shell
@@ -42,7 +66,7 @@ int minishell_submit(Shell *shell, int argc, char **argv) {
   int active;
   FILE *f = NULL;
   char *path = NULL, *buf = NULL, *monde = NULL, *mission = NULL, *start = NULL,
-       *expect = NULL, *tree = NULL, *next = NULL;
+       *expect = NULL, *tree = NULL, *tree_mode = NULL, *next = NULL;
   char *file_suivi = "missions/suivi.mission";
   int rcode = EXIT_SUCCESS;
   int success = 1;
@@ -110,7 +134,7 @@ int minishell_submit(Shell *shell, int argc, char **argv) {
     rcode = EXIT_FAILURE;
     goto minishell_submit_end;
   }
-  if (fscanf(f, "tree %ms \\n", &tree) != 1) {
+  if (fscanf(f, "tree %ms %ms \\n", &tree, &tree_mode) != 2) {
     fprintf(stderr, "submit: erreur lors de la lecture de la mission (tree)\n");
     rcode = EXIT_FAILURE;
     goto minishell_submit_end;
@@ -139,7 +163,12 @@ int minishell_submit(Shell *shell, int argc, char **argv) {
     strcat(buffer, tree);
 
     t = branch_load(buffer);
-    if (t->first_child && !find_leaves_and_compare(t, shell))
+    if (!strcmp(tree_mode, "strict"))
+      success = branch_strict_compare(shell->root, t);
+    else if (!strcmp(tree_mode, "default")) {
+      if (t->first_child && !find_leaves_and_compare(t, shell))
+        success = 0;
+    } else
       success = 0;
 
     free(buffer);
@@ -174,6 +203,7 @@ minishell_submit_end:
   free(start);
   free(expect);
   free(tree);
+  free(tree_mode);
   free(next);
   free(buf);
   free(path);

@@ -1,4 +1,4 @@
 start none
 expect none
-tree mission_4.expect.tree
+tree mission_4.expect.tree strict
 next mission_5
