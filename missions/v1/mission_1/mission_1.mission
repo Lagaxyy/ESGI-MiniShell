@@ -1,0 +1,4 @@
+start none
+expect /
+tree none default
+next mission_2

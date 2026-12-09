@@ -1,0 +1,26 @@
+##################
+#                #
+#    Mission 2   #
+#                #
+##################
+
+Votre mission : Tu as cours dans 5 minutes !!! Rends toi vite à Erard et donne moi le chemin complet
+
+Nouveaux outils : ls + cd
+"ls" permet de voir le contenu d'un répertoire.
+"cd" permet de se rendre dans un répertoire.
+
+Utilsation : 
+
+ls
+    => ls 
+
+cd
+    => cd <nom_du_dossier>
+
+pwd
+    => pwd
+
+Vérification :
+submit <chemin_complet>
+

@@ -1,0 +1,10 @@
+FOLDER "/" [
+    FOLDER "ESGI" [
+        FOLDER "Nation" [
+            FILE "Salle_B22"
+        ]
+        FOLDER "Erard" [
+            FOLDER "Salle_12"
+        ]
+    ]
+]

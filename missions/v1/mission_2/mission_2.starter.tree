@@ -1,0 +1,38 @@
+FOLDER "/" [
+    FOLDER "ESGI" [
+        FOLDER "Nation" [
+            FOLDER "Salle_B22" [
+                FILE "Copie_DUPONT_Camille"
+                FILE "Copie_MARTIN_Lucas"
+                FILE "Copie_BERNARD_Emma"
+                FILE "Copie_PETIT_Hugo"
+                FILE "Copie_DURAND_Léa"
+                FILE "Copie_LEROY_Nathan"
+                FILE "Copie_MOREAU_Chloé"
+                FILE "Copie_SIMON_Maxime"
+                FILE "Copie_LAURENT_Inès"
+                FILE "Copie_LEFEBVRE_Antoine"
+                FILE "Copie_MICHEL_Sarah"
+                FILE "Copie_GARCIA_Noah"
+                FILE "Copie_DAVID_Julie"
+                FILE "Copie_BERTRAND_Théo"
+                FILE "Copie_ROUX_Manon"
+                FILE "Copie_VINCENT_Enzo"
+                FILE "Copie_FOURNIER_Clara"
+                FILE "Copie_MOREL_Alexandre"
+                FILE "Copie_GIRARD_Jade"
+                FILE "Copie_ANDRÉ_Louis"
+                FILE "Copie_MERCIER_Alice"
+                FILE "Copie_DUPUIS_Paul"
+                FILE "Copie_LAMBERT_Zoé"
+                FILE "Copie_BONNET_Gabriel"
+                FILE "Copie_FRANÇOIS_Eva"
+                FILE "Copie_MARTINEZ_Adam"
+                FILE "Copie_LEGRAND_Nina"
+            ]
+        ]
+        FOLDER "Erard" [
+            FOLDER "Salle_12"
+        ]
+    ]
+]
