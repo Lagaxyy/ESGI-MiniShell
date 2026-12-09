@@ -25,6 +25,9 @@ cd
     => cd <nom_du_dossier>
     => cd </dossier/dossier2/dossier3>
 
+pwd
+    => pwd
+
 Vérification :
 submit <nombre_de_copies>
 

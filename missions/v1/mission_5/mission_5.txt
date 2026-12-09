@@ -14,6 +14,9 @@ Utilsation :
 mkdir
     => mkdir <nom_du_dossier>
 
+rm
+    => rm <nom_du_fichier>
+
 ls
     => ls 
     => ls <arguments>
@@ -25,8 +28,9 @@ cd
     => cd <nom_du_dossier>
     => cd </dossier/dossier2/dossier3>
 
-rm
-    => rm <nom_du_fichier>
+pwd
+    => pwd
+
 
 Vérification :
 submit

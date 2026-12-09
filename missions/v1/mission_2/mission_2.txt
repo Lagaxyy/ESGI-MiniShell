@@ -18,6 +18,9 @@ ls
 cd
     => cd <nom_du_dossier>
 
+pwd
+    => pwd
+
 Vérification :
 submit <chemin_complet>
 
