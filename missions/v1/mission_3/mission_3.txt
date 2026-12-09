@@ -10,7 +10,7 @@ Dans la salle B22, à Nation, des copies de langage C en cours de correction tra
 Donne moi le nombre de copies.
 
 Nouvel outil : ls -l
-"ls -l" permet d'avoir plus de détails sur le contenu d'un répertoire
+"ls -l" permet d'avoir plus de détails sur le contenu d'un répertoire.
 
 Utilsation : 
 

@@ -7,7 +7,7 @@
 Votre mission : Supprimer la copie de Sarah MICHEL dans la salle B22 à Nation.
 
 Nouvel outil : rm
-"rm" permet de supprimer un fichier ou un répertoire
+"rm" permet de supprimer un fichier ou un répertoire.
 
 Utilsation : 
 
