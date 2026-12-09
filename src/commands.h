@@ -7,7 +7,7 @@ typedef struct branch branch;
 
 typedef struct Shell {
   branch *root;
-  branch *cwd; // current position
+  branch *cwd;
   int debug_mode;
 } Shell;
 
